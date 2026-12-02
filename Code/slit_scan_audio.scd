@@ -4,7 +4,7 @@ s.plotTree;
 
 (
 SynthDef(\playbufDouble, {
-	|out=0, loop=1, rateMidiNote=57, bufA=0, bufB=0, bufDelayA=0, bufDelayB=0, bufLFO=0, gate=0, atk=0.01, dec=0.3, susLvl=0.5, rel=1.0, rateLFO=0.001, ampLFO=0.0|
+	|out=0, loop=1, rateMidiNote=57, bufA=0, bufB=0, bufDelayA=0, bufDelayB=0, bufLFO=0, gate=0, atk=0.01, dec=0.3, susLvl=0.5, rel=1.0, amp=1.0, rateLFO=0.001, ampLFO=0.0|
 	var sig, sigDelay, rate, env, lfo;//, rateCtrl, latchCtrl;
 
 	//latchCtrl = LFPulse.kr(3);
@@ -30,8 +30,10 @@ SynthDef(\playbufDouble, {
 	// sig = sig[1] - sig[0];
 	// sig = IFFT(PV_MagMul(FFT(LocalBuf(1024), WhiteNoise.ar), bufnumA));
 	// Out.ar(out, sig*env*(1.0 + ((lfo - 1.0)*ampLFO)));
-	// sig = FreeVerb.ar(sig*env*(1.0 + ((lfo - 1.0)*ampLFO)));
-	sig = AllpassC.ar(sig*env*(1.0 + ((lfo - 1.0)*ampLFO)), 0.2, 0.05, 0.02, 2.0);
+	// sig = FreeVerb.ar(sig*env*(1.0 + ((lfo - 1.0)*ampLFO)), room:0.8, damp:0.7);
+	// sig = AllpassC.ar(sig*env*amp*(1.0 + ((lfo - 1.0)*ampLFO)), 0.2, 0.05, 0.02, 2.0);
+	sig = AllpassC.ar(sig*env*amp*(1.0 + ((lfo - 1.0)*ampLFO)), 2.0, 104/60/12, 1.0);
+	sig = FreeVerb.ar(sig, 0.5, 0.6, 0.2);
 	Out.ar(out, sig);
 }).add;
 )

@@ -32,7 +32,7 @@ int scanSpeedXA, scanSpeedXB, scanSpeedY;
 int trailLength = 50;
 
 // Frame variables
-boolean toggleFrame = true;
+boolean toggleFrame = false;
 int posFrameLeftAbs, posFrameTopAbs, posFrameRightRel, posFrameBottomRel;
 
 // Texture parameter control
@@ -107,8 +107,8 @@ void setup(){
   //size(540, 540, P2D);
   //size(800, 800, P2D);
   //size(1024, 1024, P2D);
-  //size(1080, 1350, P2D); // 4:5 format
-  size(1350, 1080, P2D); // 5:4 format
+  size(1080, 1350, P2D); // 4:5 format
+  //size(1350, 1080, P2D); // 5:4 format
   //size(1600, 1600, P2D);
   //size(1920, 1080, P2D);
   //size(540, 810, P2D);

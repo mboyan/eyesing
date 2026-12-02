@@ -1,16 +1,17 @@
 void noteOn(int channel, int number, int velocity, long timestamp, String busName) {
-  println();
-  println("Note On:");
-  println("--------");
-  println("Channel:"+channel);
-  println("Pitch:"+number);
-  println("Velocity:"+velocity);
-  println("Timestamp:"+timestamp);
-  println("Recieved on Bus:"+busName);
+  //println();
+  //println("Note On:");
+  //println("--------");
+  //println("Channel:"+channel);
+  //println("Pitch:"+number);
+  //println("Velocity:"+velocity);
+  //println("Timestamp:"+timestamp);
+  //println("Recieved on Bus:"+busName);
   
   if (busName == opzBusName) {
     scSynth.set("rateMidiNote", number);
     scSynth.set("gate", 1);
+    scSynth.set("amp", float(velocity)/127.); // velocity knob still doesn't control amp on the go
     //println("This came from OP-Z");
   } 
   else if (busName == x1BusName) { // X1 toggles
@@ -135,14 +136,14 @@ void noteOff(int channel, int pitch, int velocity, long timestamp, String busNam
 }
 
 void controllerChange(int channel, int number, int val, long timestamp, String busName) {
-  println();
-  println("Controller Change:");
-  println("--------");
-  println("Channel:"+channel);
-  println("Number:"+number);
-  println("Value:"+val);
-  println("Timestamp:"+timestamp);
-  println("Recieved on Bus:"+busName);
+  //println();
+  //println("Controller Change:");
+  //println("--------");
+  //println("Channel:"+channel);
+  //println("Number:"+number);
+  //println("Value:"+val);
+  //println("Timestamp:"+timestamp);
+  //println("Recieved on Bus:"+busName);
   //if (busName == x1BusName) {
   //  println("This came from X1");
   //} else if (busName == f1BusName) {
