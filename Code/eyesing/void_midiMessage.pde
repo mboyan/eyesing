@@ -184,17 +184,19 @@ void controllerChange(int channel, int number, int val, long timestamp, String b
       sweepLineWD = map(val, 0, 127, 0, width);
       println("sweepLineWD: " + str(sweepLineWD));
     }
-    else if (number >= 10 && number <=16 && val == 127) {
-      video.stop();
-      video.dispose();
-      video = new Movie(this, videoTitles[number - 10]);
-      video.loop();
+    else if (number >= 10 && number <=20 && val == 127) {
+      println("jumping to video segment " + str(number - 10));
+      video.jump(videoKeyframes[number - 10]);
+      //video.stop();
+      //video.dispose();
+      //video = new Movie(this, videoTitles[number - 10]);
+      //video.loop();
     }
-    else if (number == 17 && val == 127){
+    else if (number == 37 && val == 127){
       quantizeNoise = !quantizeNoise;
       println("quantizeNoise: " + str(quantizeNoise));
     }
-    else if (number == 18 && val == 127){
+    else if (number == 38 && val == 127){
       screenScanner.showCross = !screenScanner.showCross;
       println("showCross: " + str(screenScanner.showCross));
     }

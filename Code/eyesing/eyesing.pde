@@ -68,7 +68,9 @@ Movie video;
 PImage inputImg; // for static image parameter control
 boolean videoTextureParamControl = false;
 boolean videoInvert = false;
-String[] videoTitles = {"VCLP0150.avi", "DSC_1789.mp4", "grubbly.mp4", "IMG_0138.mov", "GlitchmanWalking.mp4", "IMG-3278.mov", "DSC_0216.mov"};
+float[] videoKeyframes = {0.0, 1007.0, 2873.0, 3016.0, 3568.0, 3858.0, 4089.0, 4312.0, 4607.0, 5047.0, 5453.0};
+//String videoTitle = "eyesing_video_compilation_low.mp4";
+//String[] videoTitles = {"VCLP0150.avi", "DSC_1789.mp4", "grubbly.mp4", "IMG_0138.mov", "GlitchmanWalking.mp4", "IMG-3278.mov", "DSC_0216.mov"};
 
 // Noise visualisation
 float probModEdge1, probModEdge2;
@@ -107,7 +109,7 @@ void setup(){
   //size(540, 540, P2D);
   //size(800, 800, P2D);
   //size(1024, 1024, P2D);
-  size(1080, 1350, P2D); // 4:5 format
+  //size(1080, 1350, P2D); // 4:5 format
   //size(1350, 1080, P2D); // 5:4 format
   //size(1600, 1600, P2D);
   //size(1920, 1080, P2D);
@@ -115,7 +117,7 @@ void setup(){
   //size(1080, 360, P2D);
   //size(1754, 1240, P2D); // A4 150dpi
   //size(1500, 500, P2D);
-  //fullScreen(P2D, 2);
+  fullScreen(P2D, 2);
   //fullScreen(P2D);
   pixelDensity(1); // For Processing 4.5.2
   textureWrap(REPEAT);
@@ -285,7 +287,7 @@ void setup(){
   //video = new Movie(this, "VCLP0150.avi");
   //video = new Movie(this, "DSC_1789.mp4");
   //video = new Movie(this, "grubbly.mp4");
-  video = new Movie(this, "IMG_0138.mov");
+  video = new Movie(this, "eyesing_video_compilation_low.mp4");
   //video = new Movie(this, "GlitchmanWalking.mp4");
   //video = new Movie(this, "cymatique_edited.mp4");
   video.loop();

@@ -10,6 +10,8 @@ toggleRotate - bool X \[F1 select knob push]
 
 maskWidthFactor - float X \[F1 select knob]
 
+showCross - bool X \[F1 small tap 2]
+
 
 
 ===SLIT SCAN CONTROLS===
@@ -92,7 +94,7 @@ videoTextureParamControl - bool X \[X1 FX2 left]
 
 videoInvert - bool X \[X1 FX3 left]
 
-videoIdx - int X \[F1 taps 5-8]
+videoIdx - int X \[F1 taps 1-11]
 
 
 
@@ -106,7 +108,7 @@ probModEdge2 - float X \[X1 knob 4 left]
 
 noiseBlend - float X \[X1 knob 1 left]
 
-quantizeNoise - bool X \[F1 browse button]
+quantizeNoise - bool X \[F1 small tap 1]
 
 
 

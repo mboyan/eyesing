@@ -57,9 +57,9 @@ void main(){
 	vec2 st = gl_FragCoord.xy/iResolution.xy;
 
 	// Modulate with textures
-	float betaMod = max(0.0, beta + exp(texture2D(paramTextureBeta, 1. - st).x*20. - 10.));
-    float fieldMod = field + texture2D(paramTextureField, 1. - st).y*2. - 1.;
-    float interactMod = interact + texture2D(paramTextureInteract, 1. - st).z*2. - 1.;
+	float betaMod = max(0.0, beta + exp(texture2D(paramTextureBeta, vec2(st.x, 1 - st.y)).x*20. - 10.));
+    float fieldMod = field + texture2D(paramTextureField, vec2(st.x, 1 - st.y)).y*2. - 1.;
+    float interactMod = interact + texture2D(paramTextureInteract, vec2(st.x, 1 - st.y)).z*2. - 1.;
 
 	// Read spin texture
 	float modelSelector = float(xyModelToggle);

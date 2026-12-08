@@ -29,12 +29,12 @@ SynthDef(\playbufDouble, {
 	sig = 0.5*sig + (0.25*sigDelay) + (0.125*Delay1.ar(sig)) + (0.0675*Delay1.ar(sigDelay));
 	// sig = sig[1] - sig[0];
 	// sig = IFFT(PV_MagMul(FFT(LocalBuf(1024), WhiteNoise.ar), bufnumA));
-	// Out.ar(out, sig*env*(1.0 + ((lfo - 1.0)*ampLFO)));
+	Out.ar(out, sig*env*(1.0 + ((lfo - 1.0)*ampLFO)));
 	// sig = FreeVerb.ar(sig*env*(1.0 + ((lfo - 1.0)*ampLFO)), room:0.8, damp:0.7);
 	// sig = AllpassC.ar(sig*env*amp*(1.0 + ((lfo - 1.0)*ampLFO)), 0.2, 0.05, 0.02, 2.0);
-	sig = AllpassC.ar(sig*env*amp*(1.0 + ((lfo - 1.0)*ampLFO)), 2.0, 104/60/12, 1.0);
-	sig = FreeVerb.ar(sig, 0.5, 0.6, 0.2);
-	Out.ar(out, sig);
+	// sig = AllpassC.ar(sig*env*amp*(1.0 + ((lfo - 1.0)*ampLFO)), 2.0, 104/60/12, 1.0);
+	// sig = FreeVerb.ar(sig, 0.5, 0.6, 0.2);
+	// Out.ar(out, sig);
 }).add;
 )
 
