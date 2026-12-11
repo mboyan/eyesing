@@ -80,6 +80,9 @@ void noteOn(int channel, int number, int velocity, long timestamp, String busNam
     else if (number == 26){
       toggleSandDunes = !toggleSandDunes;
       println("toggleSandDunes: " + str(toggleSandDunes));
+      //if (invertSpins){
+      //  invertSpins = false;
+      //}
     }
     else if (number == 27){
       toggleSelDensMod = !toggleSelDensMod;

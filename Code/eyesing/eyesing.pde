@@ -287,11 +287,11 @@ void setup(){
   //video = new Movie(this, "VCLP0150.avi");
   //video = new Movie(this, "DSC_1789.mp4");
   //video = new Movie(this, "grubbly.mp4");
-  video = new Movie(this, "eyesing_video_compilation_low.mp4");
+  video = new Movie(this, "eyesing_video_compilation_lower.mp4");
   //video = new Movie(this, "GlitchmanWalking.mp4");
   //video = new Movie(this, "cymatique_edited.mp4");
   video.loop();
-  video.volume(0);
+  //video.volume(0);
   
   inputImg = loadImage("sorok_pervyi_intro.png");
   //inputImg.filter(INVERT);
@@ -504,8 +504,7 @@ void draw(){
   }
   
   // Pass parameter textures
-  if (videoTextureParamControl && video.available() == true){
-    video.read();
+  if (videoTextureParamControl){
     if (videoInvert) {
       video.filter(INVERT);
     }
@@ -604,10 +603,15 @@ void draw(){
     
     // Final sand exchange
     sandExchangeShader.set("exchangeTexture", avalancheGraphics);
+    sandExchangeShader.set("invert", invertSpins);
     renderGraphics(sandExchangeGraphics, sandExchangeShader);
     
     sandConvertShader.set("heightTexture", sandExchangeGraphics);
-    sandConvertShader.set("invert", invertSpins);
+    //sandConvertShader.set("invert", invertSpins);
+    
+    if (invertSpins){
+      invertSpins = false;
+    }
     renderGraphics(spinGraphics, sandConvertShader);
   }
   else
@@ -786,6 +790,10 @@ void allocatedDelayRight(Buffer buffer) {
 void allocatedLFO(Buffer buffer) {
   scSynth.set("bufLFO", buffer.index);
   allocationFinished();
+}
+
+void movieEvent(Movie movie) {
+   movie.read();
 }
 
 void mouseDragged(){

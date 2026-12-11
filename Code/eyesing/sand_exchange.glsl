@@ -21,6 +21,7 @@ uniform vec4      iDate;                 // (year, month, day, time in seconds)
 
 uniform sampler2D exchangeTexture;
 uniform float grainSize;
+uniform bool invert;
 
 // const float grainSize = 1.0 / 32.0;//15.0 / 255.0;//256.0;
 const float valRatio = 256./248.;
@@ -66,5 +67,5 @@ void main(){
     sandHeight += deposit * grainSize;
     sandHeight -= erode * grainSize;
 
-    gl_FragColor = vec4(sandHeight, 0.0, 0.0, 1.0);
+    gl_FragColor = vec4(mix(sandHeight, 1.0 - sandHeight, float(invert)), 0.0, 0.0, 1.0);
 }
