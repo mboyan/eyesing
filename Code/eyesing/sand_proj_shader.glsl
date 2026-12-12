@@ -28,6 +28,7 @@ uniform vec2 windDir;
 // uniform float selDensity;
 uniform float hopDist;
 uniform float maxHops;
+uniform bool invertCtrl;
 
 void main(){
 	vec2 st = gl_FragCoord.xy/iResolution.xy;
@@ -36,7 +37,9 @@ void main(){
     float sandHeight = texture2D(heightTexture, st).x;
 
     // Select sand grains
-    float selDensity = 1.0 - texture2D(selDensityTexture, vec2(st.x, 1 - st.y)).x;
+    float selDensity = texture2D(selDensityTexture, vec2(st.x, 1.0 - st.y)).x;
+    selDensity = mix(selDensity, 1.0 - selDensity, float(invertCtrl));
+    selDensity = 1.0 - selDensity;
     float selNoiseSample = texture2D(noiseTextureSel, st).x;
     float sel = step(selDensity, selNoiseSample);
     float sandCovered = 1.0 - step(0.0, -sandHeight);

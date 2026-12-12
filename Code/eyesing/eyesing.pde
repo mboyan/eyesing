@@ -24,8 +24,8 @@ boolean scanToggle, scannerCtrl, scannerAdapt;
 float bSampleA, bSampleB;
 
 // Slit scanner variables
-boolean toggleSlitScanX = true;
-boolean toggleSlitScanY = true;
+boolean toggleSlitScanX = false;
+boolean toggleSlitScanY = false;
 int scanPosXA, scanPosXB, scanPosY;
 int scanTrailXA, scanTrailXB, scanTrailY;
 int scanSpeedXA, scanSpeedXB, scanSpeedY;
@@ -65,16 +65,20 @@ int glyphTextureCtrlIdx = 0; // 0 for none, 1 for beta, 2 for field, 3 for inter
 
 // Video reading
 Movie video;
+PGraphics videoFrameBuf;
+boolean newFrame = false;
+boolean videoJump = false;
+float videoJumpTo;
 PImage inputImg; // for static image parameter control
 boolean videoTextureParamControl = false;
-boolean videoInvert = false;
+boolean invertCtrl = false;
 float[] videoKeyframes = {0.0, 1007.0, 2873.0, 3016.0, 3568.0, 3858.0, 4089.0, 4312.0, 4607.0, 5047.0, 5453.0};
 //String videoTitle = "eyesing_video_compilation_low.mp4";
 //String[] videoTitles = {"VCLP0150.avi", "DSC_1789.mp4", "grubbly.mp4", "IMG_0138.mov", "GlitchmanWalking.mp4", "IMG-3278.mov", "DSC_0216.mov"};
 
 // Noise visualisation
 float probModEdge1, probModEdge2;
-float noiseBlend = 0.0;
+float noiseBlend = 1.0;
 boolean quantizeNoise = false;
 
 // Ising vs XY-model
@@ -117,8 +121,8 @@ void setup(){
   //size(1080, 360, P2D);
   //size(1754, 1240, P2D); // A4 150dpi
   //size(1500, 500, P2D);
-  fullScreen(P2D, 2);
-  //fullScreen(P2D);
+  //fullScreen(P2D, 2);
+  fullScreen(P2D);
   pixelDensity(1); // For Processing 4.5.2
   textureWrap(REPEAT);
   
@@ -136,7 +140,7 @@ void setup(){
   scBufDelayRight = new Buffer(height, 1);
   scBufDelayRight.alloc(this, "allocatedDelayRight");
   scBufLFO = new Buffer(width, 1);
-  scBufLeft.alloc(this, "allocatedLFO");
+  scBufLFO.alloc(this, "allocatedLFO");
   //scSynth.create();
   scanPosXA = 0;
   scanPosXB = width - 1;
@@ -264,7 +268,7 @@ void setup(){
   sweepLineWA = 0;
   sweepLineWB = 0;
   sweepLineWC = 0;
-  sweepLineWD = 0;
+  sweepLineWD = width;
   modA = 0;
   modB = 0;
   modC = 0;
@@ -287,18 +291,19 @@ void setup(){
   //video = new Movie(this, "VCLP0150.avi");
   //video = new Movie(this, "DSC_1789.mp4");
   //video = new Movie(this, "grubbly.mp4");
-  video = new Movie(this, "eyesing_video_compilation_lower.mp4");
+  video = new Movie(this, "eyesing_video_compilation_lowest.mp4");
   //video = new Movie(this, "GlitchmanWalking.mp4");
   //video = new Movie(this, "cymatique_edited.mp4");
   video.loop();
+  videoFrameBuf = createGraphics(width, height, P2D);
   //video.volume(0);
   
   inputImg = loadImage("sorok_pervyi_intro.png");
   //inputImg.filter(INVERT);
   
   // Noise probability modulation
-  probModEdge1 = 0.05;
-  probModEdge2 = sqrt(2);
+  probModEdge1 = 0.01;//0.05;
+  probModEdge2 = 0.3;//sqrt(2);
   
   // Draw initial spin graphics
   //if (toggleSandDunes) renderGraphics(spinGraphics, shader);
@@ -309,7 +314,7 @@ void setup(){
   sandExchangeShader.set("grainSize", grainSize);
   sandConvertShader = loadShader("sand_convert_shader.glsl");
   sandConvertShader.set("iResolution", (float) width, (float) height, 0.0);
-  sandConvertShader.set("invert", invertSpins);
+  //sandConvertShader.set("invert", invertSpins);
   //sandConvertShader.set("heightTexture", spinGraphics);
   
   // Initialize sand exchange graphics
@@ -350,7 +355,8 @@ void draw(){
   //println(frameCount);
   
   // Save buffer slits
-  sendAudioSamples(spinGraphics, scanPosXA, scanPosXB, scBufDelayLeft, scBufDelayRight);
+  //sendAudioSamples(spinGraphics, scanPosXA, scanPosXB, scBufDelayLeft, scBufDelayRight);
+  //sendLFOSamples(spinGraphics, scanPosY, scBufLFO);
   
   // ===== Analyze sound =====
   //if(frameCount > 30){
@@ -503,14 +509,26 @@ void draw(){
     renderGraphics(glyphGraphicsTexCtrl, glyphShaderTexCtrl);
   }
   
+  // Perform video jump
+  if (videoJump) {
+    video.jump(videoJumpTo);
+    videoJump = false;
+  }
+  
+  // Save frame in a buffer
+  //if (newFrame) {
+  //  videoFrameBuf.beginDraw();
+  //  videoFrameBuf.image(video, 0, 0, width, height);
+  //  videoFrameBuf.endDraw();
+  //  newFrame = false;
+  //}
+  
   // Pass parameter textures
   if (videoTextureParamControl){
-    if (videoInvert) {
-      video.filter(INVERT);
-    }
     shader.set("paramTextureBeta", video);
     shader.set("paramTextureField", video);
     shader.set("paramTextureInteract", video);
+    shader.set("invertCtrl", invertCtrl);
     //shader.set("paramTextureBeta", inputImg);
     //shader.set("paramTextureField", inputImg);
     //shader.set("paramTextureInteract", inputImg);
@@ -578,6 +596,7 @@ void draw(){
       sandProjShader.set("selDensityTexture", blankGraphicsMid);
     }
     sandProjShader.set("windDir", windDir.x, windDir.y);
+    sandProjShader.set("invertCtrl", invertCtrl);
     
     // Compute sand deposition
     renderGraphics(sandProjGraphics, sandProjShader);
@@ -794,6 +813,7 @@ void allocatedLFO(Buffer buffer) {
 
 void movieEvent(Movie movie) {
    movie.read();
+   newFrame = true;
 }
 
 void mouseDragged(){

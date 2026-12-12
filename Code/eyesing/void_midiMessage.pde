@@ -42,8 +42,8 @@ void noteOn(int channel, int number, int velocity, long timestamp, String busNam
       println("scannerAdapt: " + str(scannerAdapt));
     }
     else if (number == 14) {
-      videoInvert = !videoInvert;
-      println("videoInvert: " + str(videoInvert));
+      invertCtrl = !invertCtrl;
+      println("invertCtrl: " + str(invertCtrl));
     }
     else if (number == 15) {
       invertSpins = !invertSpins;
@@ -189,7 +189,9 @@ void controllerChange(int channel, int number, int val, long timestamp, String b
     }
     else if (number >= 10 && number <=20 && val == 127) {
       println("jumping to video segment " + str(number - 10));
-      video.jump(videoKeyframes[number - 10]);
+      videoJump = true;
+      videoJumpTo = videoKeyframes[number - 10];
+      //video.jump(videoKeyframes[number - 10]);
       //video.stop();
       //video.dispose();
       //video = new Movie(this, videoTitles[number - 10]);
@@ -234,6 +236,7 @@ void controllerChange(int channel, int number, int val, long timestamp, String b
     else if (number == 2) {
       //xyBlend = map(val, 0, 127, 0, 1);
       shader.set("beta", exp(map(val, 0, 127, -10.0, 10.0)));
+      println("beta: " + str(exp(map(val, 0, 127, -10.0, 10.0))));
     }
     else if (number == 3) {
       lvlThresh[1] = map(val, 0, 127, 0, 5);

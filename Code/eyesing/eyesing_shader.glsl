@@ -33,6 +33,7 @@ uniform bool xyModelToggle;
 uniform float xyBlend;
 uniform float noiseBlend;
 uniform bool invert;
+uniform bool invertCtrl;
 uniform bool quantNoise;
 
 #define PI 3.14159265358979323846
@@ -57,9 +58,15 @@ void main(){
 	vec2 st = gl_FragCoord.xy/iResolution.xy;
 
 	// Modulate with textures
-	float betaMod = max(0.0, beta + exp(texture2D(paramTextureBeta, vec2(st.x, 1 - st.y)).x*20. - 10.));
-    float fieldMod = field + texture2D(paramTextureField, vec2(st.x, 1 - st.y)).y*2. - 1.;
-    float interactMod = interact + texture2D(paramTextureInteract, vec2(st.x, 1 - st.y)).z*2. - 1.;
+	float betaCtrl = texture2D(paramTextureBeta, vec2(st.x, 1.0 - st.y)).x;
+	betaCtrl = mix(betaCtrl, 1.0 - betaCtrl, float(invertCtrl));
+	float betaMod = max(0.0, beta + exp(betaCtrl*20. - 10.));
+	float fieldCtrl = texture2D(paramTextureField, vec2(st.x, 1.0 - st.y)).y;
+	fieldCtrl = mix(fieldCtrl, 1.0 - fieldCtrl, float(invertCtrl));
+    float fieldMod = field + fieldCtrl*2. - 1.;
+	float interactCtrl = texture2D(paramTextureInteract, vec2(st.x, 1.0 - st.y)).z;
+	interactCtrl = mix(interactCtrl, 1.0 - interactCtrl, float(invertCtrl));
+    float interactMod = interact + interactCtrl*2. - 1.;
 
 	// Read spin texture
 	float modelSelector = float(xyModelToggle);
